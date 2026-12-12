@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#070a0f" />
+  <title>CSHS Cougars | MK8DX 4v4 Pit Wall</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header / Desktop Nav -->
+    <header class="top-header">
+      <div class="header-inner">
+        <div class="brand-lockup">
+          <div class="brand-crest" aria-hidden="true">
+            <svg viewBox="0 0 40 40" fill="none">
+              <path d="M20 2L36 8.5V20.5C36 29.8 29.1 36.2 20 38.5C10.9 36.2 4 29.8 4 20.5V8.5L20 2Z" fill="#0B131E" stroke="#00D2D3" stroke-width="2.2"/>
+              <path d="M12 24L18.5 11H24L19.5 20H27.5L16.5 31L19.5 24H12Z" fill="#00D2D3"/>
+              <circle cx="29.5" cy="11.5" r="2.2" fill="#F59E0B"/>
+            </svg>
+          </div>
+          <div class="brand-text">
+            <span class="brand-kicker">CANYON SPRINGS HS ESPORTS</span>
+            <h1 class="brand-title">COUGARS <span>MK8DX</span> PIT WALL</h1>
+          </div>
+        </div>
+
+        <!-- Desktop Navigation Tabs -->
+        <nav class="desktop-nav" aria-label="Primary Navigation">
+          <button class="nav-pill is-active" data-tab="catalog">
+            <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2V6z"></path>
+              <path d="M9 4v14M15 6v14"></path>
+            </svg>
+            <span>Track Catalog</span>
+          </button>
+          <button class="nav-pill" data-tab="shortcuts">
+            <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"></path>
+            </svg>
+            <span>Shortcuts</span>
+          </button>
+          <button class="nav-pill" data-tab="matcher">
+            <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="9"></circle>
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v3M12 19v3M2 12h3M19 12h3"></path>
+            </svg>
+            <span>Role Matcher</span>
+          </button>
+          <button class="nav-pill" data-tab="tracker">
+            <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"></path>
+              <line x1="4" y1="22" x2="4" y2="15"></line>
+            </svg>
+            <span>Set Tracker</span>
+            <span class="nav-badge" id="nav-set-badge">0/6</span>
+          </button>
+          <button class="nav-pill" data-tab="playbook">
+            <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+            </svg>
+            <span>Playbook</span>
+          </button>
+        </nav>
+
+        <!-- Live Match Status Chip -->
+        <button class="live-status-chip" id="header-match-chip" title="Open 4v4 Set Tracker">
+          <span class="pulse-dot"></span>
+          <span id="header-score-text">SET: 0–0</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Content Viewport -->
+    <main class="main-content" id="main-content">
+
+      <!-- =====================================
+           VIEW 1: TRACK CATALOG (96 TRACKS)
+           ===================================== -->
+      <section class="view-panel is-active" id="view-catalog" aria-labelledby="catalog-heading">
+        <div class="hero-banner">
+          <div class="hero-copy">
+            <span class="eyebrow">NINTENDO SWITCH / SWITCH 2 · MK8 MAPS</span>
+            <h2 id="catalog-heading">25-Track MK8 Strategy Catalog</h2>
+            <p>All 25 original Switch MK8 maps—tap any card for race strategy & map layout, or open Shortcuts for every corner cut.</p>
+          </div>
+          <div class="hero-stats">
+            <div class="stat-box">
+              <span class="stat-val" id="stat-total-tracks">25</span>
+              <span class="stat-lbl">MK8 Maps</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-val teal" id="stat-sprinters">0</span>
+              <span class="stat-lbl">Sprinter</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-val violet" id="stat-baggers">0</span>
+              <span class="stat-lbl">Bagger</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-val amber" id="stat-used-count">0</span>
+              <span class="stat-lbl">Played</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sticky Search & View Mode Toolbar -->
+        <div class="catalog-controls">
+          <div class="search-row">
+            <div class="search-input-wrap">
+              <svg class="search-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <circle cx="11" cy="11" r="7.5"></circle>
+                <path d="M20 20L16.5 16.5" stroke-linecap="round"></path>
+              </svg>
+              <input
+                type="search"
+                id="track-search"
+                placeholder="Search MK8 map or cup (e.g. Wario, Hyrule, Blue)..."
+                autocomplete="off"
+                aria-label="Search tracks"
+              />
+              <button class="clear-search-btn" id="clear-search" aria-label="Clear search" hidden>✕</button>
+            </div>
+
+            <div class="view-toggle" role="group" aria-label="Catalog View Mode">
+              <button class="toggle-btn is-active" id="btn-mode-grid" data-mode="grid">Cards</button>
+              <button class="toggle-btn" id="btn-mode-spectrum" data-mode="spectrum">Spectrum Chart</button>
+            </div>
+          </div>
+
+          <!-- Thumb-Friendly Strategy Filter Chips -->
+          <div class="filter-scroll" id="strategy-filters" role="group" aria-label="Filter by Strategy">
+            <button class="filter-chip is-active" data-strategy="all">All 25</button>
+            <button class="filter-chip chip-sprinter" data-strategy="sprinter"><span class="chip-dot" style="background:var(--strat-sprinter)"></span>Sprinter</button>
+            <button class="filter-chip chip-drafter" data-strategy="drafter"><span class="chip-dot" style="background:var(--strat-drafter)"></span>Drafter</button>
+            <button class="filter-chip chip-shroomer" data-strategy="shroomer"><span class="chip-dot" style="background:var(--strat-shroomer)"></span>Shroomer</button>
+            <button class="filter-chip chip-bagger" data-strategy="bagger"><span class="chip-dot" style="background:var(--strat-bagger)"></span>Bagger</button>
+            <button class="filter-chip chip-available" id="toggle-hide-played" data-hide-played="false">Hide Played</button>
+          </div>
+
+          <!-- Cup & Pack Dropdown Row -->
+          <div class="secondary-filters">
+            <div class="select-wrap">
+              <label for="cup-filter" class="sr-only">Filter by Cup</label>
+              <select id="cup-filter" class="tactile-select">
+                <option value="all">All 8 MK8 Cups (Switch)</option>
+              </select>
+            </div>
+            <div class="select-wrap">
+              <label for="sort-filter" class="sr-only">Sort Tracks</label>
+              <select id="sort-filter" class="tactile-select">
+                <option value="cup">Sort: Official Cup Order</option>
+                <option value="bag-desc">Sort: Hardest Baggers First</option>
+                <option value="bag-asc">Sort: Purest Sprinters First</option>
+                <option value="alpha">Sort: A → Z</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Track Results Area (Grid or Spectrum Chart) -->
+        <div id="catalog-results-container"></div>
+      </section>
+
+      <!-- =====================================
+           VIEW 1B: MAJOR SHORTCUTS GUIDE
+           ===================================== -->
+      <section class="view-panel" id="view-shortcuts" aria-labelledby="shortcuts-heading">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">MK8 SWITCH CORNER CUTS & LINES</span>
+            <h2 id="shortcuts-heading">Major Map Shortcuts Guide</h2>
+            <p>Every high-value Mushroom, Star, and Shroomless shortcut across all 25 Switch MK8 maps—plus direct links to view each map.</p>
+          </div>
+        </div>
+
+        <div class="catalog-controls">
+          <div class="search-row">
+            <div class="search-input-wrap">
+              <svg class="search-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <circle cx="11" cy="11" r="7.5"></circle>
+                <path d="M20 20L16.5 16.5" stroke-linecap="round"></path>
+              </svg>
+              <input
+                type="search"
+                id="shortcut-search"
+                placeholder="Search map or shortcut (e.g. glider, waterfall, ramp)..."
+                autocomplete="off"
+                aria-label="Search shortcuts"
+              />
+              <button class="clear-search-btn" id="clear-shortcut-search" aria-label="Clear shortcut search" hidden>✕</button>
+            </div>
+          </div>
+
+          <div class="filter-scroll" id="shortcut-item-filters" role="group" aria-label="Filter by Item Needed">
+            <button class="filter-chip is-active" data-sc-item="all">All Shortcuts</button>
+            <button class="filter-chip chip-sprinter" data-sc-item="shroomless"><span class="chip-dot" style="background:var(--strat-sprinter)"></span>Shroomless</button>
+            <button class="filter-chip chip-shroomer" data-sc-item="shroom"><span class="chip-dot" style="background:var(--strat-shroomer)"></span>1 Mushroom</button>
+            <button class="filter-chip chip-bagger" data-sc-item="star"><span class="chip-dot" style="background:var(--strat-bagger)"></span>Star / Multi-Cut</button>
+            <button class="filter-chip chip-drafter" data-sc-risk="Safe">Safe Only</button>
+          </div>
+        </div>
+
+        <div id="shortcuts-list-container" class="shortcuts-grid"></div>
+      </section>
+
+      <!-- =====================================
+           VIEW 2: ROLE MATCHER & SQUAD BUILDER
+           ===================================== -->
+      <section class="view-panel" id="view-matcher" aria-labelledby="matcher-heading">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">PERSONALIZED 4V4 MATCHUP ENGINE</span>
+            <h2 id="matcher-heading">Player & Squad Role Matcher</h2>
+            <p>Choose the map and tune player strengths & weaknesses to get exact race assignments.</p>
+          </div>
+          <div class="mode-pills">
+            <button class="toggle-btn is-active" id="btn-matcher-solo">My Role</button>
+            <button class="toggle-btn" id="btn-matcher-squad">4-Player Squad</button>
+          </div>
+        </div>
+
+        <!-- Shared Map Picker Card -->
+        <div class="glass-card map-selector-card">
+          <div class="map-selector-row">
+            <div class="map-select-col">
+              <label for="matcher-track-select" class="field-label">1. Select Next Race Map</label>
+              <select id="matcher-track-select" class="tactile-select tactile-select-lg"></select>
+            </div>
+            <div id="matcher-track-badge" class="matcher-track-summary"></div>
+          </div>
+        </div>
+
+        <!-- SOLO ROLE FINDER -->
+        <div id="matcher-solo-panel" class="matcher-grid">
+          <div class="glass-card">
+            <div class="card-title-row">
+              <h3>2. Your Strengths & Weaknesses</h3>
+              <button class="ghost-btn" id="btn-reset-profile">Reset</button>
+            </div>
+
+            <!-- Quick Archetype Presets -->
+            <div class="preset-row">
+              <span class="preset-lbl">Quick Presets:</span>
+              <button class="preset-chip" data-preset="speedster"><span class="chip-dot" style="background:var(--strat-sprinter)"></span>Speed Runner</button>
+              <button class="preset-chip" data-preset="bagger"><span class="chip-dot" style="background:var(--strat-bagger)"></span>Item Bagger</button>
+              <button class="preset-chip" data-preset="allrounder"><span class="chip-dot" style="background:var(--strat-shroomer)"></span>All-Rounder</button>
+              <button class="preset-chip" data-preset="rookie"><span class="chip-dot" style="background:var(--strat-drafter)"></span>Safe Support</button>
+            </div>
+
+            <div class="strengths-list" id="solo-strengths-container"></div>
+
+            <div class="weaknesses-block">
+              <label class="field-label">Check Any Weaknesses / Areas to Protect</label>
+              <div class="weakness-grid" id="solo-weaknesses-container"></div>
+            </div>
+          </div>
+
+          <!-- Solo Output Recommendation -->
+          <div class="glass-card role-output-card" id="solo-role-output"></div>
+        </div>
+
+        <!-- 4-PLAYER SQUAD OPTIMIZER -->
+        <div id="matcher-squad-panel" class="squad-panel" hidden>
+          <div class="glass-card">
+            <div class="card-title-row">
+              <div>
+                <h3>CSHS 4-Player Match Lineup</h3>
+                <p class="muted-sub">Customize your 4 active Cougars below—the optimizer assigns all 4 slots with zero overlap.</p>
+              </div>
+              <button class="primary-btn btn-sm" id="btn-add-roster">+ Add Player</button>
+            </div>
+            <div class="roster-grid" id="squad-roster-list"></div>
+          </div>
+
+          <div class="glass-card squad-output-card">
+            <div class="card-title-row">
+              <h3>Optimal 4v4 Assignment for This Map</h3>
+              <span id="squad-formation-pill" class="formation-pill"></span>
+            </div>
+            <div class="squad-assignments-grid" id="squad-assignments-output"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================
+           VIEW 3: PLAYVS 4V4 SET TRACKER
+           ===================================== -->
+      <section class="view-panel" id="view-tracker" aria-labelledby="tracker-heading">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">PLAYVS MATCH DAY COMMAND</span>
+            <h2 id="tracker-heading">4v4 Set & Duplicate Tracker</h2>
+            <p>Log placements across the 6-race set, avoid the -15 pt duplicate track penalty, and get live map vote advice.</p>
+          </div>
+          <button class="danger-outline-btn" id="btn-reset-set">New 6-Race Set</button>
+        </div>
+
+        <!-- Scoreboard Banner -->
+        <div class="scoreboard-banner">
+          <div class="team-score-col cshs">
+            <span class="team-tag">CSHS COUGARS</span>
+            <span class="big-score" id="set-cshs-score">0</span>
+          </div>
+          <div class="score-center-col">
+            <span class="race-progress-pill" id="set-race-count">RACE 0 OF 6</span>
+            <span class="score-diff-badge" id="set-diff-badge">EVEN (0)</span>
+            <span class="vote-advice-text" id="set-vote-advice">Start Race 1 on a comfort pick!</span>
+          </div>
+          <div class="team-score-col opp">
+            <span class="team-tag">OPPONENT</span>
+            <span class="big-score" id="set-opp-score">0</span>
+          </div>
+        </div>
+
+        <div class="tracker-grid">
+          <!-- Log New Race Card -->
+          <div class="glass-card">
+            <h3>Log Completed Race</h3>
+            <div class="form-stack">
+              <div>
+                <label for="tracker-map-select" class="field-label">Map Played</label>
+                <select id="tracker-map-select" class="tactile-select tactile-select-lg"></select>
+                <p class="duplicate-warning" id="tracker-duplicate-warn" hidden>
+                  ⚠️ WARNING: This track was already played in this set! Picking it manually triggers a -15 pt PlayVS penalty.
+                </p>
+              </div>
+
+              <div>
+                <div class="label-split">
+                  <label class="field-label">Tap CSHS 4 Finishing Places (1st–8th)</label>
+                  <span class="mini-calc" id="live-race-preview">Select 4 places</span>
+                </div>
+                <div class="placement-pad" id="placement-pad" role="group" aria-label="CSHS Finishing Positions">
+                  <button class="place-btn" data-place="1">1st<span>15 pts</span></button>
+                  <button class="place-btn" data-place="2">2nd<span>12 pts</span></button>
+                  <button class="place-btn" data-place="3">3rd<span>10 pts</span></button>
+                  <button class="place-btn" data-place="4">4th<span>9 pts</span></button>
+                  <button class="place-btn" data-place="5">5th<span>8 pts</span></button>
+                  <button class="place-btn" data-place="6">6th<span>7 pts</span></button>
+                  <button class="place-btn" data-place="7">7th<span>6 pts</span></button>
+                  <button class="place-btn" data-place="8">8th<span>5 pts</span></button>
+                </div>
+              </div>
+
+              <button class="primary-btn btn-full" id="btn-log-race" disabled>Log Race Result</button>
+            </div>
+          </div>
+
+          <!-- Played Races Log + Smart Next Pick -->
+          <div class="glass-card">
+            <div class="card-title-row">
+              <h3>Races Played This Game</h3>
+              <span class="muted-sub">Max 6 races/game</span>
+            </div>
+            <div id="played-races-list" class="played-races-list"></div>
+
+            <div class="next-pick-box" id="smart-recommendations-box">
+              <h4>Recommended Next Picks (Unplayed)</h4>
+              <div id="smart-pick-chips" class="smart-pick-chips"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================
+           VIEW 4: 4V4 PLAYBOOK & TIPS
+           ===================================== -->
+      <section class="view-panel" id="view-playbook" aria-labelledby="playbook-heading">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">COMPETITIVE KNOWLEDGE BASE</span>
+            <h2 id="playbook-heading">CSHS 4v4 Strategy Playbook</h2>
+            <p>Everything from the old strategy chart—upgraded with PlayVS rules, team comms, Bullet Bill extensions, and meta builds.</p>
+          </div>
+        </div>
+        <div id="playbook-content" class="playbook-grid"></div>
+      </section>
+
+    </main>
+
+    <!-- Mobile Sticky Thumb-Zone Bottom Navigation -->
+    <nav class="mobile-bottom-nav" aria-label="Mobile Navigation">
+      <button class="mob-nav-btn is-active" data-tab="catalog">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2V6z"></path>
+          <path d="M9 4v14M15 6v14"></path>
+        </svg>
+        <span>Tracks</span>
+      </button>
+      <button class="mob-nav-btn" data-tab="shortcuts">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"></path>
+        </svg>
+        <span>Shortcuts</span>
+      </button>
+      <button class="mob-nav-btn" data-tab="matcher">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="9"></circle>
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v3M12 19v3M2 12h3M19 12h3"></path>
+        </svg>
+        <span>Roles</span>
+      </button>
+      <button class="mob-nav-btn" data-tab="tracker">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"></path>
+          <line x1="4" y1="22" x2="4" y2="15"></line>
+        </svg>
+        <span>Set <b id="mob-set-badge">0/6</b></span>
+      </button>
+      <button class="mob-nav-btn" data-tab="playbook">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+          <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+        </svg>
+        <span>Guide</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Track Detail Bottom Sheet / Modal -->
+  <div class="sheet-backdrop" id="track-sheet-backdrop" hidden>
+    <aside class="track-sheet" id="track-sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-track-title">
+      <div class="sheet-grabber" aria-hidden="true"></div>
+      <div class="sheet-header">
+        <div>
+          <div class="sheet-meta-row" id="sheet-meta-row"></div>
+          <h2 id="sheet-track-title">Track Name</h2>
+        </div>
+        <button class="close-sheet-btn" id="btn-close-sheet" aria-label="Close track details">✕</button>
+      </div>
+      <div class="sheet-body" id="sheet-body"></div>
+      <div class="sheet-footer sheet-footer-3">
+        <button class="secondary-btn" id="btn-sheet-toggle-played">Mark Played</button>
+        <a class="secondary-btn map-ext-btn" id="btn-sheet-view-map" href="#" target="_blank" rel="noopener noreferrer">See Map ↗</a>
+        <button class="primary-btn" id="btn-sheet-match-role">Find My Role →</button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Add / Edit Roster Player Modal -->
+  <div class="sheet-backdrop" id="player-modal-backdrop" hidden>
+    <div class="track-sheet compact-modal" role="dialog" aria-modal="true" aria-labelledby="player-modal-title">
+      <div class="sheet-header">
+        <h2 id="player-modal-title">Edit Cougar Racer</h2>
+        <button class="close-sheet-btn" id="btn-close-player-modal" aria-label="Close">✕</button>
+      </div>
+      <div class="sheet-body" id="player-modal-body"></div>
+      <div class="sheet-footer">
+        <button class="danger-outline-btn" id="btn-delete-player" hidden>Remove</button>
+        <button class="primary-btn" id="btn-save-player">Save Racer</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Classic Deferred Scripts (Works via file:// AND localhost!) -->
+  <script defer src="js/data/cups.js"></script>
+  <script defer src="js/data/tracks.js"></script>
+  <script defer src="js/data/playbook.js"></script>
+  <script defer src="js/engine/roleMatcher.js"></script>
+  <script defer src="js/app.js"></script>
+</body>
+</html>

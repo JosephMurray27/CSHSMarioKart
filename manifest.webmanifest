@@ -1,0 +1,9 @@
+{
+  "name": "CSHS Cougars Mario Kart Pit Wall",
+  "short_name": "CSHS MK8DX",
+  "description": "Canyon Springs High School 4v4 Mario Kart 8 Deluxe Strategy Catalog, Role Matcher & PlayVS Set Tracker",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#070a0f",
+  "theme_color": "#00d2d3"
+}
